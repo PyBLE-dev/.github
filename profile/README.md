@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://pyble.dev">Website</a> ·
-  <a href="https://pyble.dev/flash">Browser installer</a> ·
+  <a href="https://pyble.dev/flash">Firmware status</a> ·
   <a href="https://testflight.apple.com/join/yU4e8s6d">iPad beta</a> ·
   <a href="https://github.com/PyBLE-dev/PyBLE">Source</a> ·
   <a href="https://github.com/PyBLE-dev/PyBLE/tree/main/docs">Documentation</a>
@@ -49,20 +49,23 @@ Wi-Fi onboarding, cloud account, or telemetry.
 | [Tablet app](https://github.com/PyBLE-dev/PyBLE/tree/main/app)                         | A Flutter workspace with an editor, console, board files, and offline Blocks. The iPad beta is public; Android source and CI support are available. |
 | [Agent firmware](https://github.com/PyBLE-dev/PyBLE/tree/main/firmware)                | Upstream MicroPython plus a portable BLE GATT agent for compatible boards.                                                                          |
 | [PBLE/1](https://github.com/PyBLE-dev/PyBLE/blob/main/docs/specifications/protocol.md) | The open, versioned wire protocol connecting the app and board agent.                                                                               |
-| [Browser installer](https://pyble.dev/flash)                                           | One-time wired provisioning for exact, validated firmware profiles before everyday BLE use.                                                         |
+| [Browser installer status](https://pyble.dev/flash)                                    | Qualification state and, after the release gate opens, one-time wired provisioning for exact validated profiles.                                   |
 
 ### Capability-defined compatibility
 
-The initial public installer targets qualified classic ESP32 4 MB and
-ESP32-S3 N16R8 profiles. These are starting points, not a permanent chip-family
-boundary. A future target becomes supported through a maintained agent port,
-BLE GATT peripheral support, sufficient resources, PBLE/1 conformance, and
-real-hardware validation.
+Public v0.4.2 firmware is pending hardware-in-the-loop qualification for exactly
+`esp32-4mb` and `esp32-s3-n16r8`; the S3 profile requires 16 MiB flash and
+8 MiB **Octal** PSRAM. The public installer remains unavailable until both
+profiles pass. ESP32-C3 has no public image. These are starting points, not a
+permanent chip-family boundary. A future target becomes supported through a
+maintained agent port, BLE GATT peripheral support, sufficient resources,
+PBLE/1 conformance, and real-hardware validation.
 
 ## Start here
 
-- [Install qualified board firmware](https://pyble.dev/flash) using desktop
-  Chrome or Edge.
+- [Check firmware qualification status](https://pyble.dev/flash). Install only
+  after that page shows an active version, an exact matching profile, and an
+  enabled action in desktop Chrome or Edge.
 - [Join the public iPad beta](https://testflight.apple.com/join/yU4e8s6d)
   through Apple TestFlight.
 - [Explore the source and build instructions](https://github.com/PyBLE-dev/PyBLE).
